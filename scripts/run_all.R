@@ -8,6 +8,7 @@ ROOT <- repo_root(); setwd(ROOT)
 #   07 especificaciones       (produce 20_mfr_auditable_lod.csv)
 #   09 figuras del manuscrito (CONSUME la tabla 20, por eso va despues de 07)
 #   08 comprobaciones terminales
+#   10 diagnostico celda-poligono (tabla 29) y 11 modelo a nivel de evento (tabla 30)
 #   04 control de calidad     (exige que las figuras ya existan)
 #   05 exportacion publica
 source("scripts/01_build_validated_cohort.R")
@@ -18,6 +19,11 @@ source("scripts/06_spatial_diagnostics.R")
 source("scripts/07_sensitivity_specifications.R")
 source("scripts/09_figures_manuscript.R")
 source("scripts/08_terminal_checks.R")
+# Added after v2.0.0: two descriptive tables that the manuscript cites and that no
+# script in the pipeline produced (tables 29 and 30). They run before the quality
+# control so that its table-coverage check sees them.
+source("scripts/10_grid_cell_diagnostics.R")
+source("scripts/11_event_level_model.R")
 source("scripts/04_quality_control.R")
 source("scripts/05_export_public_release.R")
 

@@ -6,6 +6,28 @@ Versions follow the archived Zenodo releases.
 
 ---
 
+## [Unreleased]
+
+No published figure changes. Two descriptive tables are added so that every figure
+the manuscript reports can be traced to a script in this repository.
+
+### Added
+
+- `scripts/10_grid_cell_diagnostics.R` -> `output/tables/29_grid_cell_diagnostics.csv`:
+  districts with and without a 0.1-degree grid-cell centre (1,527 and 364), districts
+  smaller than one cell (617), and the variance of flash density in small versus large
+  high-Andean districts (19.57 versus 18.83). These came from a Python diagnostic
+  outside the pipeline. They depend only on the geometry of the grid, declared in the
+  script, and on `data/spatial/districts.gpkg`; the raster is not needed.
+- `scripts/11_event_level_model.R` -> `output/tables/30_event_level_model.csv`:
+  Model 1 with district-date events as the outcome (rate ratio per doubling of
+  altitude 6.758, against 6.813 with deaths), published with the two sufficient
+  statistics of the outcome so that it can be recomputed without the restricted
+  line list of multi-victim events.
+- Both scripts run from `scripts/run_all.R`, before the quality control.
+
+---
+
 ## [2.0.0] - 2026-09-02
 
 Specification release. **The case definition, the manual adjudication, and the
