@@ -106,3 +106,10 @@ from it, because a manifest cannot seal what changes after it is written:
 `repository_manifest.csv` itself, and `renv.lock` and `session-info.txt`, which
 `scripts/99_freeze_environment.R` writes at the end of the run. The exclusion is
 declared in the script rather than left implicit.
+
+## Tables added in v2.2.0
+
+| File | Unit | Main fields |
+|---|---|---|
+| `47_other_hazard_categories_check.csv` | Hazard category of the INDECI registry | emergencies, emergencies with deaths and deaths, 2017-2024; cohort deaths coinciding by district and date (same district, one day, one to one) and the same count with the emergency dates shifted 28 days. Post hoc. Coincidences, not identifications |
+| `48_disaster_linkage_other_categories_sensitivity.csv` | Definition | the cross-tabulation of the main rule with the electrical-storm emergencies alone and with the coincident deaths of other categories added |

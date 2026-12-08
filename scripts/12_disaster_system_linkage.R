@@ -22,6 +22,10 @@
 # INDECI publishes no identity, age or sex. The same search is repeated with the
 # dates shifted by -28 and +28 days as control windows.
 #
+# Also post hoc: the emergencies with deaths of the other 21 hazard categories are
+# linked to the cohort with the main rule, with the same control windows, to see
+# whether lightning deaths were filed under a category that does not name lightning.
+#
 # Every output is an aggregate: none carries a district-date pair.
 # =============================================================================
 options(stringsAsFactors = FALSE, warn = 1)
@@ -157,5 +161,42 @@ SENS <- rbind(
   esc("central: linkage +-7 days; missed = electrocution or burn, days -1 to +7", sum(L$R3$us), g(W7, "C|D")),
   esc("pessimistic: linkage +-1 day; missed = any coincident death, days -1 to +7", m, g(W7, "C|D|E|F")))
 write_csv_utf8(SENS, file.path(PATHS$tables, "37_case_definition_sensitivity.csv"))
+
+# --- Other hazard categories (added after the plan was fixed) -----------------------
+# The registry has no free text, so the reason of each death cannot be read. Check:
+# link, with the main rule (same district, +-1 day, one to one), the deaths of the
+# emergencies of the other 21 categories to the cohort deaths that R1 left unlinked.
+# COINCIDENCES by district and date, not identifications. Controls: the same linkage
+# with the dates of the emergencies shifted by -28 and +28 days.
+if (!file.exists(PATHS$indeci_other))
+  stop("Missing ", PATHS$indeci_other, ": it is not versioned. Run scripts/01_rebuild_external_inputs_optional.R once.", call. = FALSE)
+ot <- fread(PATHS$indeci_other, colClasses = list(character = c("UBIGEO", "fecha_emergencia")))[, fecha := as.Date(fecha_emergencia, "%d/%m/%Y")]
+stopifnot(!anyNA(ot$fecha), ot[, all(anio %between% c(A1, A2))])
+uno_a_uno <- function(a, b, shift = 0L) {   # a: cohort deaths (id_s, ubigeo, fecha); b: registry deaths (id_i, ubigeo, fecha, peligro)
+  p <- merge(a[, .(id_s, ubigeo, fs = fecha)], b[, .(id_i, ubigeo, fi = fecha + shift, peligro)], by = "ubigeo", allow.cartesian = TRUE)
+  p <- p[abs(as.integer(fs - fi)) <= 1L]; if (!nrow(p)) return(p[, .(n = .N), by = peligro])
+  p[, d := abs(as.integer(fs - fi))]; setorder(p, d, fi, id_s, id_i); us <- ui <- character(0); keep <- logical(nrow(p))
+  for (r in seq_len(nrow(p))) { s <- as.character(p$id_s[r]); i <- as.character(p$id_i[r])
+    if (!(s %in% us) && !(i %in% ui)) { us <- c(us, s); ui <- c(ui, i); keep[r] <- TRUE } }
+  p[keep, .(n = .N), by = peligro] }
+IO <- ot[fallecidos > 0][rep(seq_len(.N), fallecidos), .(ubigeo = UBIGEO, fecha, peligro)][, id_i := .I]
+libres <- S[!is.na(ubigeo) & !m, .(id_s, ubigeo, fecha)]; todas <- S[!is.na(ubigeo), .(id_s, ubigeo, fecha)]
+IT <- I[, .(id_i, ubigeo, fecha, peligro = "TORMENTA ELECTRICA")]
+cnt <- function(z, k) { o <- z$n[match(k, z$peligro)]; o[is.na(o)] <- 0L; as.integer(o) }
+OC <- ot[, .(emergencies = .N, emergencies_with_deaths = sum(fallecidos > 0), deaths = sum(fallecidos)), by = .(hazard_category = peligro)]
+OC[, `:=`(cohort_deaths_coinciding = cnt(uno_a_uno(libres, IO), hazard_category), control_minus_28d = cnt(uno_a_uno(libres, IO, -28L), hazard_category),
+          control_plus_28d = cnt(uno_a_uno(libres, IO, 28L), hazard_category), cohort_deaths_eligible = "not linked to an electrical-storm emergency under R1")]
+OC <- rbind(data.table(hazard_category = "TORMENTA ELECTRICA", emergencies = nrow(ind), emergencies_with_deaths = ind[fallecidos > 0, .N], deaths = N_IND,
+                       cohort_deaths_coinciding = cnt(uno_a_uno(todas, IT), "TORMENTA ELECTRICA"), control_minus_28d = cnt(uno_a_uno(todas, IT, -28L), "TORMENTA ELECTRICA"),
+                       control_plus_28d = cnt(uno_a_uno(todas, IT, 28L), "TORMENTA ELECTRICA"), cohort_deaths_eligible = "all"),
+            OC[order(-cohort_deaths_coinciding, -deaths, hazard_category)])
+stopifnot(OC[1, cohort_deaths_coinciding] == m, nrow(OC) == 22L)
+write_csv_utf8(OC, file.path(PATHS$tables, "47_other_hazard_categories_check.csv"))
+ex <- OC[-1][cohort_deaths_coinciding > pmax(control_minus_28d, control_plus_28d), sum(cohort_deaths_coinciding)]
+OS <- data.table(definition = c("main: electrical-storm emergencies", "sensitivity: plus the coincident deaths of other categories"),
+                 ambos = c(m, m + ex), solo_sinadef = c(N_SIN - m, N_SIN - m - ex), solo_indeci = sum(!l$ui), sinadef_total = N_SIN, indeci_total = c(N_IND, N_IND + ex))
+OS[, `:=`(pct_sinadef_en_indeci = 100 * ambos / sinadef_total, razon_indeci_sobre_sinadef_pct = 100 * indeci_total / sinadef_total)]
+write_csv_utf8(OS, file.path(PATHS$tables, "48_disaster_linkage_other_categories_sensitivity.csv"))
+
 cat(sprintf("Disaster-system linkage (R1): %d in both, %d SINADEF only, %d INDECI only; capture-recapture defensible: %s.\n",
             m, sum(!l$us), sum(!l$ui), ifelse(CR[indicator == "defensible", value] == 1, "yes", "no")))

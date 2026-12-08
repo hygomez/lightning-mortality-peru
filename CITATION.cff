@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the concept DOI, which always resolves to the latest version, and the associated article."
 title: "Reproducible analysis code for lightning mortality at high altitude in the Peruvian Andes, 2017-2024"
 type: software
-version: "2.1.0"
+version: "2.2.0"
 date-released: 2026-12-08
 authors:
   - family-names: "Flores Huanca"

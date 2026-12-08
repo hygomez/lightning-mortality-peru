@@ -38,11 +38,12 @@ PATHS <- list(
   density = "data/processed/rayo_densidad_distrito.csv",
   districts_gpkg = "data/spatial/districts.gpkg",
   # Inputs of the enrichment analyses (scripts 12 to 15). The district covariates are
-  # public and versioned. The INDECI file and the WHO life table are NOT versioned:
+  # public and versioned. The two INDECI files and the WHO life table are NOT versioned:
   # scripts/01_rebuild_external_inputs_optional.R builds them from the third-party
   # files listed in data/external/MANIFEST.csv and must be run once after cloning.
   external = "data/external",
   indeci = "data/processed/indeci_tormenta_electrica.csv",
+  indeci_other = "data/processed/indeci_otras_categorias.csv",
   vulnerability = "data/processed/vulnerabilidad_distrital.csv",
   life_table = "data/processed/tabla_vida_oms_peru_2019.csv",
   cohort_national = "data/derived/private/rayo_validado_nacional.rds",
@@ -80,4 +81,4 @@ EXPECTED <- list(
   text_and_cie_cases = 420L
 )
 
-REPOSITORY_VERSION <- "2.1.0"
+REPOSITORY_VERSION <- "2.2.0"

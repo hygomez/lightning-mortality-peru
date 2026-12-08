@@ -9,7 +9,7 @@ Current archived release: **v2.1.0**, https://doi.org/10.5281/zenodo.24980467 (2
 Cite the concept DOI above unless a statement must refer to this specific version.
 **GitHub:** https://github.com/hygomez/lightning-mortality-peru
 
-**Public reproducible repository, version 2.1.0**
+**Public reproducible repository, version 2.2.0**
 
 Associated study: *What Disaster Reporting Misses: Lightning Mortality, Altitude and Measurable Vulnerability in Peru, 2017-2024*
 

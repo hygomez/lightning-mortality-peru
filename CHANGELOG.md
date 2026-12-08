@@ -8,18 +8,40 @@ Versions follow the archived Zenodo releases.
 
 ## [Unreleased]
 
+---
+
+## [2.2.0] - 2026-12-08
+
+Additive release. **No previously published figure changes**: tables 01 to 46 are
+identical to those of 2.1.0.
+
+### Added
+
+- **Check of the other hazard categories of the disaster registry**
+  (`scripts/12_disaster_system_linkage.R`, tables 47 and 48). The INDECI file has no
+  free text, so the deaths of the emergencies of the other 21 hazard categories were
+  linked to the validated cohort with the main rule (same district, one day), with
+  control windows shifted 28 days. Five deaths filed under "lluvia intensa" coincide
+  with cohort deaths (1 and 0 in the control windows); no other category has any.
+  Added after the analysis plan was fixed, and reported as a sensitivity analysis: the
+  main comparison keeps the 69 deaths of the electrical-storm emergencies. These are
+  coincidences by district and date, not identifications.
+- `data/processed/indeci_otras_categorias.csv`, built by
+  `scripts/01_rebuild_external_inputs_optional.R` from the same INDECI source file and
+  **not versioned**. The rebuild script must be run again after updating from 2.1.0.
+
 ### Changed
 
 - Recorded the version DOIs of 2.1.0 in `README.md`, `docs/PUBLICATION_IDENTIFIERS.md` and
   `metadata/publication_identifiers.csv`: software https://doi.org/10.5281/zenodo.24980467,
   aggregate dataset https://doi.org/10.5281/zenodo.24980569. No code or result changes.
 
-### Added
-
-- `docs/criterios.md`: the analysis plan for tables 31 to 46 (in Spanish), as it was fixed
+- `docs/criterios.md` added: the analysis plan for tables 31 to 46 (in Spanish), as it was fixed
   on 2026-12-07 in the authors' working repository before those analyses were run. It
   was added to this public repository on 2026-12-08, after the analyses; the timestamp
   of the original commit is available from the authors on request.
+- `docs/RELEASE_NOTES_v2.1.0.md` said that the departures from the plan are recorded in
+  the manuscript; the plan itself is now in the repository.
 
 ---
 

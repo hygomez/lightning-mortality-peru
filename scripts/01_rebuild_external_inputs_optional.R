@@ -6,15 +6,17 @@
 #
 #   data/processed/indeci_tormenta_electrica.csv   INDECI/SINPAD emergencies with
 #       PELIGRO = "TORMENTA ELECTRICA", one row per emergency, all years in the file;
+#   data/processed/indeci_otras_categorias.csv     emergencies of the other 21 hazard
+#       categories, 2017-2024, one row per emergency;
 #   data/processed/tabla_vida_oms_peru_2019.csv    WHO life table for Peru, 2019;
 #   data/processed/vulnerabilidad_distrital.csv    district covariates from the 2017
 #       National Census (housing, populated places, urban/rural population,
 #       employment by branch) and the 2018 poverty map.
 #
-# REQUIRED ONCE after cloning: the first two files are NOT versioned (the INDECI file
-# holds the district and date of each emergency, and the licence of the WHO data was
+# REQUIRED ONCE after cloning: the first three files are NOT versioned (the INDECI files
+# hold the district and date of each emergency, and the licence of the WHO data was
 # not verified), so scripts 12 and 14 need this script to have been run. Their two
-# sources (27 MB and 34 KB) download automatically. The third file IS versioned; it is
+# sources (27 MB and 34 KB) download automatically. The last file IS versioned; it is
 # rebuilt only when its 57 sources are present or downloadable, and otherwise the
 # versioned copy is kept.
 #
@@ -65,6 +67,13 @@ t <- x[PELIGRO == "TORMENTA ELECTRICA", .(codigo_sinpad, fecha_emergencia = fech
 # Dates are DD/MM/YYYY up to 2024; the 2025 rows of the source use MM/DD/YY and are kept as text.
 stopifnot(t[anio %between% c(2017, 2024), .N] == 379L, t[anio %between% c(2017, 2024), sum(fallecidos)] == 69L)
 write_csv_utf8(t[order(anio, UBIGEO, codigo_sinpad)], PATHS$indeci)
+# Emergencies of every other hazard category, 2017-2024, for the check of script 12 on
+# deaths that the registry may have filed under a category that does not name lightning.
+o <- x[PELIGRO != "TORMENTA ELECTRICA" & as.integer(anio) %between% c(2017, 2024),
+       .(codigo_sinpad, fecha_emergencia = fecha, anio = as.integer(anio), UBIGEO,
+         peligro = toupper(sub("^z", "", iconv(PELIGRO, "latin1", "ASCII//TRANSLIT"))), fallecidos = as.integer(FALLECIDOS))]
+stopifnot(uniqueN(o$peligro) == 21L, !anyNA(o$fallecidos), nrow(o) == 63497L, sum(o$fallecidos) == 984L)
+write_csv_utf8(o[order(anio, UBIGEO, codigo_sinpad)], PATHS$indeci_other)
 
 # --- 2. WHO life table ----------------------------------------------------------
 fetch(MAN[startsWith(file, "oms/")])
@@ -72,7 +81,7 @@ lt <- as.data.table(jsonlite::fromJSON(file.path(EXT, "oms/who_gho_ex_PER_2019.j
 lt[, edad_inicio := fifelse(grepl("PLUS", g), 85, as.numeric(sub("AGEGROUP_YEARS([0-9]+).*", "\\1", g)))]
 lt <- dcast(lt, edad_inicio ~ sexo, value.var = "ex"); setnames(lt, c("edad_inicio", "ex_ambos", "ex_mujeres", "ex_hombres"))
 stopifnot(nrow(lt) == 19L); write_csv_utf8(lt, PATHS$life_table)
-cat("Rebuilt: indeci_tormenta_electrica.csv, tabla_vida_oms_peru_2019.csv\n")
+cat("Rebuilt: indeci_tormenta_electrica.csv, indeci_otras_categorias.csv, tabla_vida_oms_peru_2019.csv\n")
 
 # --- 3. District covariates ----------------------------------------------------
 VM <- MAN[!startsWith(file, "indeci/") & !startsWith(file, "oms/")]

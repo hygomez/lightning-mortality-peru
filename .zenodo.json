@@ -47,5 +47,5 @@
   "access_right": "open",
   "license": "mit",
   "keywords": ["lightning mortality", "Peruvian Andes", "high altitude", "geospatial epidemiology", "natural hazards", "flash density", "SINADEF", "LIS/OTD", "reproducible research", "R"],
-  "version": "2.1.0"
+  "version": "2.2.0"
 }

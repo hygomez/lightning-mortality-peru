@@ -54,7 +54,8 @@ data/external/**
 !data/external/MANIFEST.csv
 
 # Built locally by scripts/01_rebuild_external_inputs_optional.R, never versioned:
-# the INDECI file holds the district and date of each emergency, and the licence of
+# the INDECI files hold the district and date of each emergency, and the licence of
 # the WHO life table was not verified.
 data/processed/indeci_tormenta_electrica.csv
+data/processed/indeci_otras_categorias.csv
 data/processed/tabla_vida_oms_peru_2019.csv

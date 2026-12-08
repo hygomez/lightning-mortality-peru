@@ -1,0 +1,23 @@
+﻿hazard_category,emergencies,emergencies_with_deaths,deaths,cohort_deaths_coinciding,control_minus_28d,control_plus_28d,cohort_deaths_eligible
+TORMENTA ELECTRICA,379,56,69,30,0,1,all
+LLUVIA INTENSA,21179,120,226,5,1,0,not linked to an electrical-storm emergency under R1
+INCENDIO URB. E INDUST.,10153,193,288,0,0,0,not linked to an electrical-storm emergency under R1
+OTROS,118,27,121,0,0,0,not linked to an electrical-storm emergency under R1
+DESLIZAMIENTO,2764,32,80,0,0,0,not linked to an electrical-storm emergency under R1
+HUAYCO,1527,33,63,0,0,0,not linked to an electrical-storm emergency under R1
+INCENDIO FORESTAL,3619,45,63,0,0,0,not linked to an electrical-storm emergency under R1
+BAJAS TEMPERATURAS,8216,22,52,0,0,0,not linked to an electrical-storm emergency under R1
+DERRUMBE DE CERRO,1002,20,30,0,0,0,not linked to an electrical-storm emergency under R1
+INUNDACION,2692,16,29,0,0,0,not linked to an electrical-storm emergency under R1
+VIENTOS FUERTES,8801,12,13,0,0,0,not linked to an electrical-storm emergency under R1
+EROSION,1079,7,7,0,0,0,not linked to an electrical-storm emergency under R1
+ALUD,30,1,4,0,0,0,not linked to an electrical-storm emergency under R1
+SISMO,777,4,4,0,0,0,not linked to an electrical-storm emergency under R1
+EXPLOSION,38,3,3,0,0,0,not linked to an electrical-storm emergency under R1
+PLAGAS,111,1,1,0,0,0,not linked to an electrical-storm emergency under R1
+ACTIVIDAD VOLCANICA,25,0,0,0,0,0,not linked to an electrical-storm emergency under R1
+CONTAMINACION,88,0,0,0,0,0,not linked to an electrical-storm emergency under R1
+DERRAME DE SUSTANCIAS PELIGROSAS,39,0,0,0,0,0,not linked to an electrical-storm emergency under R1
+EPIDEMIAS,19,0,0,0,0,0,not linked to an electrical-storm emergency under R1
+MAREJADA,44,0,0,0,0,0,not linked to an electrical-storm emergency under R1
+SEQUIA,1176,0,0,0,0,0,not linked to an electrical-storm emergency under R1

@@ -3,7 +3,7 @@
 "title_es","Codigo de analisis reproducible para la mortalidad por rayos en gran altitud en los Andes peruanos, 2017-2024"
 "manuscript_title_en","What Disaster Reporting Misses: Lightning Mortality, Altitude and Measurable Vulnerability in Peru, 2017-2024"
 "manuscript_title_es","Lo que el registro de desastres no ve: mortalidad por rayos, altitud y vulnerabilidad medible en el Perú, 2017-2024"
-"version","2.1.0"
+"version","2.2.0"
 "description_en","Reproducible analytical code, metadata, quality-control reports, figures, and non-identifying aggregate outputs for a nationwide geospatial study of lightning mortality in Peru, 2017-2024. Version 2.1.0 adds, without changing any previously published figure, the comparison of the validated cohort with the INDECI disaster registry, the adjustment of the altitude gradient for district housing and settlement covariates of the 2017 National Census, years of life lost and excess deaths (tables 31 to 46, figures 5 and 6), together with two descriptive tables (29 and 30). The validated cohort is unchanged."
 "description_es","Codigo analitico reproducible, metadatos, controles de calidad, figuras y resultados agregados no identificables para un estudio geoespacial nacional de mortalidad por rayos en Peru, 2017-2024."
 "keywords","lightning mortality;Peruvian Andes;high altitude;geospatial epidemiology;natural hazards;flash density;SINADEF;LIS/OTD;reproducible research;R"

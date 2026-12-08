@@ -1,0 +1,3 @@
+﻿definition,ambos,solo_sinadef,solo_indeci,sinadef_total,indeci_total,pct_sinadef_en_indeci,razon_indeci_sobre_sinadef_pct
+main: electrical-storm emergencies,30,563,39,593,69,5.05902192242833,11.6357504215852
+sensitivity: plus the coincident deaths of other categories,35,558,39,593,74,5.90219224283305,12.4789207419899
