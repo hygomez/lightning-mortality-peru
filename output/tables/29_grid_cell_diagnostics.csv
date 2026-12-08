@@ -1,0 +1,12 @@
+﻿indicator,value,description
+districts,1891,Districts in the analysis panel
+districts_with_cell_centre,1527,Districts containing at least one 0.1-degree grid-cell centre
+districts_without_cell_centre,364,Districts containing no grid-cell centre
+pct_districts_without_cell_centre,19.2491,Percentage of districts containing no grid-cell centre
+districts_smaller_than_cell,617,Districts whose area is smaller than one 0.1-degree cell at their latitude
+pct_districts_smaller_than_cell,32.6282,Percentage of districts smaller than one cell
+high_andean_small_districts,220,High-Andean districts (>3500 m) smaller than 120.5 km2
+high_andean_large_districts,503,High-Andean districts (>3500 m) of 120.5 km2 or more
+high_andean_density_variance_small,19.5749,"Variance of district flash density, high-Andean districts smaller than 120.5 km2"
+high_andean_density_variance_large,18.8319,"Variance of district flash density, high-Andean districts of 120.5 km2 or more"
+variance_ratio_large_over_small,0.962,"Variance ratio, large over small high-Andean districts"

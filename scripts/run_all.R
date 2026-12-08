@@ -9,6 +9,7 @@ ROOT <- repo_root(); setwd(ROOT)
 #   09 figuras del manuscrito (CONSUME la tabla 20, por eso va despues de 07)
 #   08 comprobaciones terminales
 #   10 diagnostico celda-poligono (tabla 29) y 11 modelo a nivel de evento (tabla 30)
+#   12 a 15 enriquecimiento    (tablas 31 a 46, figuras 5 y 6; 13 lee la tabla 15 y la 23)
 #   04 control de calidad     (exige que las figuras ya existan)
 #   05 exportacion publica
 source("scripts/01_build_validated_cohort.R")
@@ -24,6 +25,14 @@ source("scripts/08_terminal_checks.R")
 # control so that its table-coverage check sees them.
 source("scripts/10_grid_cell_diagnostics.R")
 source("scripts/11_event_level_model.R")
+# Enrichment analyses (tables 31 to 46, manuscript figures 5 and 6): comparison with
+# the disaster-reporting system, adjustment for district vulnerability, years of life
+# lost and excess deaths. Their public inputs are versioned in data/processed/;
+# 01_rebuild_external_inputs_optional.R rebuilds them from the original sources.
+source("scripts/12_disaster_system_linkage.R")
+source("scripts/13_vulnerability_adjustment.R")
+source("scripts/14_burden_yll_excess_deaths.R")
+source("scripts/15_figures_enrichment.R")
 source("scripts/04_quality_control.R")
 source("scripts/05_export_public_release.R")
 

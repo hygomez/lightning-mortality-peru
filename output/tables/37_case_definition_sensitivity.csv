@@ -1,0 +1,4 @@
+﻿scenario,in_cohort,certified_otherwise,sensitivity_pct,CI95_lower,CI95_upper
+"optimistic: linkage +-7 days; missed = electrocution, days -1 to +1",32,2,94.1176470588235,80.3226790664424,99.279508256095
+"central: linkage +-7 days; missed = electrocution or burn, days -1 to +7",32,10,76.1904761904762,60.5497570978424,87.948381350782
+"pessimistic: linkage +-1 day; missed = any coincident death, days -1 to +7",30,20,60,45.1794028479181,73.5921604905463

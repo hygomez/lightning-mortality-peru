@@ -1,7 +1,7 @@
 {
   "title": "Reproducible analysis code for lightning mortality at high altitude in the Peruvian Andes, 2017-2024",
   "upload_type": "software",
-  "description": "Reproducible analytical code, metadata, quality-control reports, figures, and non-identifying aggregate outputs for a nationwide geospatial study of lightning mortality in Peru, 2017-2024. Version 2.0.0 imputes censored flash density at the instrument detection limit instead of an arbitrary floor, adds spatial diagnostics, sensitivity specifications and terminal checks as first-class scripts, and expands quality control from 31 to 65 checks. The validated cohort is unchanged.",
+  "description": "Reproducible analytical code, metadata, quality-control reports, figures, and non-identifying aggregate outputs for a nationwide geospatial study of lightning mortality in Peru, 2017-2024. Version 2.1.0 adds, without changing any previously published figure, the comparison of the validated cohort with the INDECI disaster registry, the adjustment of the altitude gradient for district housing and settlement covariates of the 2017 National Census, years of life lost and excess deaths (tables 31 to 46, figures 5 and 6), together with two descriptive tables (29 and 30). The validated cohort is unchanged.",
   "creators": [
     {
       "name": "Flores Huanca, Beatriz",
@@ -47,5 +47,5 @@
   "access_right": "open",
   "license": "mit",
   "keywords": ["lightning mortality", "Peruvian Andes", "high altitude", "geospatial epidemiology", "natural hazards", "flash density", "SINADEF", "LIS/OTD", "reproducible research", "R"],
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

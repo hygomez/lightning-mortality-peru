@@ -14,6 +14,7 @@ The first file contains individual-level mortality records and is never publicly
 ## One-command reproduction
 
 ```r
+source("scripts/01_rebuild_external_inputs_optional.R")  # once after cloning: builds the INDECI and WHO inputs, which are not versioned
 source("scripts/run_all.R")
 ```
 

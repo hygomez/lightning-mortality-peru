@@ -1,6 +1,6 @@
 # Authors, affiliations, and CRediT contributions
 
-Associated manuscript: *Lightning mortality at high altitude exceeds that of Peru's Amazon lowlands despite lower flash density: a nationwide study, 2017-2024*
+Associated manuscript: *What Disaster Reporting Misses: Lightning Mortality, Altitude and Measurable Vulnerability in Peru, 2017-2024*
 
 ## Author order
 

@@ -19,6 +19,7 @@ D:/path/to/authorized/local/project
 ## Paso 2. Ejecutar todo el análisis
 
 ```r
+source("scripts/01_rebuild_external_inputs_optional.R")  # una vez tras clonar: arma los insumos de INDECI y OMS, que no se versionan
 source("scripts/run_all.R")
 ```
 

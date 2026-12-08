@@ -9,9 +9,9 @@ Current archived release: **v2.0.0**, https://doi.org/10.5281/zenodo.22258022 (2
 Cite the concept DOI above unless a statement must refer to this specific version.
 **GitHub:** https://github.com/hygomez/lightning-mortality-peru
 
-**Public reproducible repository, version 1.0.0**
+**Public reproducible repository, version 2.1.0**
 
-Associated study: *Lightning mortality at high altitude exceeds that of Peru's Amazon lowlands despite lower flash density: a nationwide study, 2017-2024*
+Associated study: *What Disaster Reporting Misses: Lightning Mortality, Altitude and Measurable Vulnerability in Peru, 2017-2024*
 
 ## Scope
 
@@ -67,6 +67,7 @@ Researchers with authorized source data may set:
 ```r
 Sys.setenv(SOURCE_PROJECT_ROOT = "D:/path/to/authorized/local/project")
 source("scripts/00_import_from_existing_project.R")
+source("scripts/01_rebuild_external_inputs_optional.R")  # once after cloning: builds the INDECI and WHO inputs, which are not versioned
 source("scripts/run_all.R")
 ```
 

@@ -8,10 +8,19 @@ Versions follow the archived Zenodo releases.
 
 ## [Unreleased]
 
-No published figure changes. Two descriptive tables are added so that every figure
-the manuscript reports can be traced to a script in this repository.
+---
 
-### Added
+## [2.1.0] - 2026-12-08
+
+Additive release. **No previously published figure changes**, and the case definition,
+the adjudication and the validated cohort are those of 2.0.0 (593 national deaths, 591
+with district and altitude, 510 above 3,500 m). Tables 01 to 28 are byte-identical to
+the 2.0.0 outputs; quality control still passes its 65 checks.
+
+### Added: descriptive tables 29 and 30
+
+Two tables are added so that every figure the manuscript reports can be traced to a
+script in this repository.
 
 - `scripts/10_grid_cell_diagnostics.R` -> `output/tables/29_grid_cell_diagnostics.csv`:
   districts with and without a 0.1-degree grid-cell centre (1,527 and 364), districts
@@ -25,6 +34,32 @@ the manuscript reports can be traced to a script in this repository.
   statistics of the outcome so that it can be recomputed without the restricted
   line list of multi-victim events.
 - Both scripts run from `scripts/run_all.R`, before the quality control.
+
+### Added: enrichment analyses (tables 31 to 46, figures 5 and 6)
+
+Four scripts add the analyses that the
+Sustainability version of the manuscript reports, and `run_all.R` runs them.
+
+- `scripts/12_disaster_system_linkage.R` -> tables 31 to 37: death-by-death linkage of
+  the INDECI/SINPAD "tormenta electrica" fatalities to the validated SINADEF cohort by
+  district and date, cross-tabulations by year and department, the conditions fixed in
+  advance for a capture-recapture estimate, and a post hoc search of the INDECI-only
+  deaths in the complete SINADEF file. Aggregates only.
+- `scripts/13_vulnerability_adjustment.R` -> tables 38 to 44: altitude models adjusted
+  for district covariates of the 2017 National Census, with Conley standard errors,
+  attenuation with a province-cluster bootstrap, and sensitivity analyses.
+- `scripts/14_burden_yll_excess_deaths.R` -> tables 45 and 46: years of life lost by
+  altitude stratum and excess deaths above 3,500 m.
+- `scripts/15_figures_enrichment.R` -> manuscript figures 5 and 6.
+- `data/processed/vulnerabilidad_distrital.csv`: district covariates of the 2017 National
+  Census and the 2018 poverty map, public input of script 13.
+- `scripts/01_rebuild_external_inputs_optional.R` and `data/external/MANIFEST.csv`: the
+  60 third-party source files, with URL, size and SHA-256. The script builds
+  `data/processed/indeci_tormenta_electrica.csv` and `tabla_vida_oms_peru_2019.csv`,
+  **which are not versioned** and must be built once after cloning (two downloads, 27 MB
+  and 34 KB), and can rebuild the covariates file. The INDECI file holds the district and
+  date of each emergency, and the licence of the WHO data was not verified. The source
+  files themselves are not versioned either.
 
 ---
 

@@ -1,0 +1,15 @@
+﻿category,n
+indeci_only_R1,39
+no_death_lower_bound_days_-1_to_+30,6
+no_death_upper_bound_days_-1_to_+7,18
+other_certification_lower_bound_electrocution_days_-1_to_+1,2
+other_certification_upper_bound_electrocution_or_burn_days_-1_to_+7,10
+other_certification_upper_bound_in_control_minus_28d,0
+other_certification_upper_bound_in_control_plus_28d,0
+in_validated_cohort_date_difference_2_to_7_days,1
+lightning_mentioned_outside_cohort_days_-1_to_+7,0
+indeterminate_other_external_days_-1_to_+7,2
+indeterminate_non_external_days_-1_to_+7,8
+indeterminate_total_days_-1_to_+7,10
+indeterminate_total_in_control_minus_28d,15
+indeterminate_total_in_control_plus_28d,15

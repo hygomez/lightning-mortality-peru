@@ -40,6 +40,31 @@
 | `27_terminal_checks.csv` | Assertion | value, expected value, tolerance, status |
 | `28_subgroup_contrasts.csv` | Contrast | rate ratio, flash-density ratio, MFR ratio |
 
+## Tables added in v2.1.0
+
+| File | Unit | Main fields |
+|---|---|---|
+| `29_grid_cell_diagnostics.csv` | Indicator | districts with and without a 0.1-degree cell centre, districts smaller than a cell, variance of density |
+| `30_event_level_model.csv` | Model | Model 1 with district-date events as the outcome, with its sufficient statistics |
+| `31_disaster_linkage_by_rule.csv` | Linkage rule | deaths in both systems, SINADEF only, INDECI only, for five rules (district or province; 1, 3 or 7 days) |
+| `32_disaster_linkage_by_year.csv` | Year | the same counts under the main rule, and INDECI deaths over SINADEF deaths |
+| `33_disaster_linkage_by_department.csv` | Department | the same counts under the main rule |
+| `34_capture_recapture_conditions.csv` | Indicator | the four conditions fixed in advance, their observed values, and the Chapman estimator, which is **not defensible** because three conditions fail |
+| `35_indeci_only_deaths_by_window.csv` | Window x class | post hoc classification of the INDECI-only deaths by coincident SINADEF death, with counts in control windows shifted 28 days |
+| `36_indeci_only_deaths_summary.csv` | Category | lower and upper bounds read from table 35 |
+| `37_case_definition_sensitivity.csv` | Scenario | sensitivity of the case definition under three sets of assumptions, exact binomial CI |
+| `38_vulnerability_vif.csv` | Model x term | variance inflation factors |
+| `39_vulnerability_model_sequence.csv` | Model | altitude MRR per doubling, Conley CI, dispersion, attenuation |
+| `40_vulnerability_coefficients.csv` | Model x covariate | rate ratio per standard deviation, expected sign, verdict |
+| `41_vulnerability_attenuation.csv` | Comparison | attenuation of the altitude coefficient with province-cluster bootstrap CI |
+| `42_vulnerability_sensitivity.csv` | Analysis | altitude MRR before and after adjustment, and attenuation, in each sensitivity analysis |
+| `43_vulnerability_attenuation_range.csv` | Indicator | range of attenuation and of the adjusted MRR across sensitivity analyses |
+| `44_vulnerability_descriptives.csv` | Covariate | mean, SD, means above and below 3,500 m, correlation with log altitude |
+| `45_years_of_life_lost.csv` | Altitude stratum | deaths, years of life lost (WHO life table, Peru, 2019), per death and per million person-years |
+| `46_excess_deaths_counterfactual.csv` | Reference rate | expected and excess deaths above 3,500 m, with CI |
+
+Tables 31 to 37 contain aggregates only: no district-date pair of either registry is published.
+
 ## Censoring of flash density
 
 `densidad` is zero for **190 of 1,891 districts**. Zero does not mean "no
