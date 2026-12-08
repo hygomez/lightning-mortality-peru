@@ -8,6 +8,12 @@ Versions follow the archived Zenodo releases.
 
 ## [Unreleased]
 
+### Changed
+
+- Recorded the version DOIs of 2.1.0 in `README.md`, `docs/PUBLICATION_IDENTIFIERS.md` and
+  `metadata/publication_identifiers.csv`: software https://doi.org/10.5281/zenodo.24980467,
+  aggregate dataset https://doi.org/10.5281/zenodo.24980569. No code or result changes.
+
 ---
 
 ## [2.1.0] - 2026-12-08
