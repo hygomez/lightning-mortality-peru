@@ -14,6 +14,13 @@ Versions follow the archived Zenodo releases.
   `metadata/publication_identifiers.csv`: software https://doi.org/10.5281/zenodo.24980467,
   aggregate dataset https://doi.org/10.5281/zenodo.24980569. No code or result changes.
 
+### Added
+
+- `docs/criterios.md`: the analysis plan for tables 31 to 46 (in Spanish), as it was fixed
+  on 2026-12-07 in the authors' working repository before those analyses were run. It
+  was added to this public repository on 2026-12-08, after the analyses; the timestamp
+  of the original commit is available from the authors on request.
+
 ---
 
 ## [2.1.0] - 2026-12-08
