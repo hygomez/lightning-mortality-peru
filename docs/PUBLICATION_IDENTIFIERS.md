@@ -18,15 +18,20 @@ archived version rather than to the deposit as a whole.
 
 | Deposit | Version | DOI | Archived |
 |---|---|---|---|
-| Software | **2.1.0** | https://doi.org/10.5281/zenodo.24980467 | 2026-12-08 |
+| Software | **2.2.0** | https://doi.org/10.5281/zenodo.24982738 | 2026-12-08 |
+| Software | 2.1.0 | https://doi.org/10.5281/zenodo.24980467 | 2026-12-08 |
 | Software | 2.0.0 | https://doi.org/10.5281/zenodo.22258022 | 2026-09-02 |
 | Software | 1.0.0 | https://doi.org/10.5281/zenodo.21764486 | 2026-08-02 |
-| Aggregate dataset | **2.1.0** | https://doi.org/10.5281/zenodo.24980569 | 2026-12-08 |
+| Aggregate dataset | **2.2.0** | https://doi.org/10.5281/zenodo.24982877 | 2026-12-08 |
+| Aggregate dataset | 2.1.0 | https://doi.org/10.5281/zenodo.24980569 | 2026-12-08 |
 | Aggregate dataset | 2.0.0 | https://doi.org/10.5281/zenodo.22258222 | 2026-09-02 |
 | Aggregate dataset | 1.0.0 | https://doi.org/10.5281/zenodo.21764559 | 2026-08-02 |
 
 The aggregate dataset is uploaded manually as a new version of its deposit, so its
-version DOI is minted separately from the software one. The archived v2.1.0 package
+version DOI is minted separately from the software one. The archived v2.2.0 package
+is `lightning-mortality-peru-public-aggregates-v2.2.0.zip`, 6,511,179 bytes, md5
+`21c9af5e0ac7db7c0344bc2fa6e52d11`: 60 aggregate files, the 58 of v2.1.0 plus tables 47
+and 48, with the same exclusions. The archived v2.1.0 package
 is `lightning-mortality-peru-public-aggregates-v2.1.0.zip`, 6,510,029 bytes, md5
 `1d9a4b5cd74e1105a62a98bb13fa7a6e`: 58 aggregate files, the 40 of v2.0.0 plus tables 29
 to 46, verified to exclude the district-date line list of multiple-victim events and
