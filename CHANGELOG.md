@@ -32,6 +32,11 @@ identical to those of 2.1.0.
 
 ### Changed
 
+- Manuscript figure files renumbered by order of first mention in the article:
+  `Fig3` is now the comparison with the disaster registry by department and `Fig4` the
+  altitude gradient in the three models (formerly `Fig5` and `Fig6`); `Fig5` is age and
+  sex and `Fig6` seasonality (formerly `Fig3` and `Fig4`). The drawings are unchanged.
+- `Fig2`: the vertical axes now extend to cover the tallest bar.
 - Recorded the version DOIs of 2.1.0 in `README.md`, `docs/PUBLICATION_IDENTIFIERS.md` and
   `metadata/publication_identifiers.csv`: software https://doi.org/10.5281/zenodo.24980467,
   aggregate dataset https://doi.org/10.5281/zenodo.24980569. No code or result changes.

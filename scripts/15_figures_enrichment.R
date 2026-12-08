@@ -1,9 +1,9 @@
 # =============================================================================
 # 15_figures_enrichment.R  -- Manuscript figures 5 and 6
 #
-#   Fig5  Deaths recorded by the disaster system (INDECI) as a percentage of the
+#   Fig3  Deaths recorded by the disaster system (INDECI) as a percentage of the
 #         lightning deaths in vital registration (SINADEF), by department.
-#   Fig6  Rate ratio per doubling of altitude in the three models, with Conley 95 %
+#   Fig4  Rate ratio per doubling of altitude in the three models, with Conley 95 %
 #         intervals, and the range of the adjusted estimate across the sensitivity
 #         analyses.
 #
@@ -28,7 +28,7 @@ render <- function(base, ancho_mm, alto_mm, dibujar) {
   cat(sprintf("  %s.tif / .png / .eps  (%.0f x %.0f mm)\n", base, ancho_mm, alto_mm))
 }
 
-# --- Figure 5 -------------------------------------------------------------------
+# --- Figure 3 -------------------------------------------------------------------
 MIN_SINADEF <- 5L       # departments with fewer registered deaths are not drawn: the percentage is unstable
 DE <- fread(file.path(PATHS$tables, "33_disaster_linkage_by_department.csv"))
 NAT <- fread(file.path(PATHS$tables, "32_disaster_linkage_by_year.csv"))[grepl("-", periodo)]
@@ -50,9 +50,9 @@ fig5 <- function() {
   # The label sits beside the line at the height of a department with no INDECI deaths, where the row is empty.
   text(nat, b[which(F5$pct == 0)[1]], sprintf("National %.1f%%", nat), pos = 4, offset = 0.3, cex = 0.7, col = NARANJA)
 }
-cat("Figure 5: disaster-system capture by department\n"); render("Fig5", ANCHO_MAX_MM, 110, fig5)
+cat("Figure 3: disaster-system capture by department\n"); render("Fig3", ANCHO_MAX_MM, 110, fig5)
 
-# --- Figure 6 -------------------------------------------------------------------
+# --- Figure 4 -------------------------------------------------------------------
 SQ <- fread(file.path(PATHS$tables, "39_vulnerability_model_sequence.csv"))
 RG <- fread(file.path(PATHS$tables, "43_vulnerability_attenuation_range.csv")); rg <- setNames(RG$value, RG$indicator)
 F6 <- SQ[grepl("^M0:|^M1:|^M3:", model)]; stopifnot(nrow(F6) == 3L)
@@ -71,4 +71,4 @@ fig6 <- function() {
            sprintf("%.2f–%.2f", rg["RR_M3_min_all_sensitivities_except_S4"], rg["RR_M3_max_all_sensitivities_except_S4"]))
   mtext(txt, side = 4, at = c(y, ys), line = 0.4, cex = 0.7, las = 1)
 }
-cat("Figure 6: altitude gradient before and after adjustment\n"); render("Fig6", ANCHO_MAX_MM, 80, fig6)
+cat("Figure 4: altitude gradient before and after adjustment\n"); render("Fig4", ANCHO_MAX_MM, 80, fig6)

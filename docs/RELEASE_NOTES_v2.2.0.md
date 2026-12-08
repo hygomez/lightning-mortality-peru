@@ -32,6 +32,11 @@ to 46 are identical to those of 2.1.0.
 
 ## Changed
 
+- The manuscript figure files are renumbered by order of first mention in the article:
+  `Fig3` (disaster registry by department) and `Fig4` (altitude gradient in the three
+  models) were `Fig5` and `Fig6`; `Fig5` (age and sex) and `Fig6` (seasonality) were
+  `Fig3` and `Fig4`. In `Fig2` the vertical axes now extend to cover the tallest bar.
+  No number changes.
 - The version DOIs of 2.1.0 are recorded in `README.md`,
   `docs/PUBLICATION_IDENTIFIERS.md` and `metadata/publication_identifiers.csv`.
 

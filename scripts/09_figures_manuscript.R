@@ -10,8 +10,8 @@
 #
 #   Fig1 (manuscript) = Figure_1_altitude_mortality   mortality by altitude
 #   Fig2 (manuscript) = Figure_4_density_mortality    three panels
-#   Fig3 (manuscript) = Figure_3_age_sex              age and sex
-#   Fig4 (manuscript) = Figure_2_seasonality          seasonality
+#   Fig5 (manuscript) = Figure_3_age_sex              age and sex
+#   Fig6 (manuscript) = Figure_2_seasonality          seasonality
 #
 # Output: output/figures/manuscript/, TIFF at 1200 dpi with LZW compression (meets
 # the strictest common requirement, the one for line drawings) and vector EPS,
@@ -85,7 +85,7 @@ fig2 <- function() {
     list(v = T2$tasa,     ylab = "Deaths per million person-years",     tit = "(b) Population mortality"),
     list(v = T2$MFR_lod,  ylab = "Deaths per million flashes",          tit = "(c) Mortality-to-flash ratio"))
   for (p in paneles) {
-    barplot(p$v, names.arg = NA, ylim = c(0, max(p$v)*1.06), col = AZUL,
+    barplot(p$v, names.arg = NA, ylim = c(0, max(pretty(c(0, max(p$v))))), col = AZUL,
             border = "black", space = 0.5, ylab = p$ylab, axes = FALSE)
     rejilla()
     b <- barplot(p$v, names.arg = NA, col = AZUL, border = "black", space = 0.5,
@@ -99,7 +99,7 @@ fig2 <- function() {
 }
 cat("Figure 2: climatological hazard and mortality (LOD)\n"); render("Fig2", ANCHO_MAX_MM, 74, fig2)
 
-# --- Figure 3 -----------------------------------------------------------------
+# --- Figure 5 -----------------------------------------------------------------
 T3 <- fread(file.path(PATHS$tables, "06_age_by_sex.csv"))
 setnames(T3, 1, "age_group")
 MX <- rbind(T3$M, T3$`F`)
@@ -121,9 +121,9 @@ fig3 <- function() {
          density = c(30, 30), angle = c(45, 135), bty = "n", cex = 0.78)
   axis(1, at = colMeans(b), labels = T3$age_group, lwd = 0, lwd.ticks = 0, cex.axis = 0.75)
 }
-cat("Figure 3: age and sex\n"); render("Fig3", ANCHO_MAX_MM, 106, fig3)
+cat("Figure 5: age and sex\n"); render("Fig5", ANCHO_MAX_MM, 106, fig3)
 
-# --- Figure 4 -----------------------------------------------------------------
+# --- Figure 6 -----------------------------------------------------------------
 T4 <- fread(file.path(PATHS$tables, "07_monthly_distribution.csv"))
 setorder(T4, month)
 lluvia <- T4$month %in% c(10, 11, 12, 1, 2, 3)
@@ -143,6 +143,6 @@ fig4 <- function() {
   text(b, T4$N, T4$N, pos = 3, offset = 0.25, cex = 0.7)
   text(par("usr")[2]*0.985, ymax*0.965, sprintf("%.1f%% during Oct-Mar", pct), adj = 1, cex = 0.78)
 }
-cat("Figure 4: seasonality\n"); render("Fig4", ANCHO_MAX_MM, 104, fig4)
+cat("Figure 6: seasonality\n"); render("Fig6", ANCHO_MAX_MM, 104, fig4)
 
 cat("Manuscript figures written to ", OUT, "\n", sep = "")
